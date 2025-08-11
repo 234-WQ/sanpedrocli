@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏥 Clínica San Pedro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: #0056b3;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 10px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        nav ul li a:hover {
+            background: #003d82;
+        }
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+        h2 {
+            color: #0056b3;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 5px;
+        }
+        form {
+            display: grid;
+            gap: 15px;
+        }
+        label {
+            font-weight: 600;
+            color: #444;
+        }
+        input, select, textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            width: 100%;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0056b3;
+            box-shadow: 0 0 5px rgba(0, 86, 179, 0.3);
+        }
+        button {
+            background: #0056b3;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #003d82;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+        table th, table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        table th {
+            background: #0056b3;
+            color: white;
+        }
+        table tr:hover {
+            background: #f1f1f1;
+        }
+        .no-data {
+            text-align: center;
+            color: #777;
+            font-style: italic;
+            padding: 15px;
+        }
+        .msg {
+            padding: 10px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 5px;
+            display: none;
+        }
+        .msg-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏥 Clínica San Pedro</h1>
+        <p>Sistema Temporal (Sin Base de Datos)</p>
+        <nav>
+            <ul>
+                <li><a href="#pacientes">Pacientes</a></li>
+                <li><a href="#medicos">Médicos</a></li>
+                <li><a href="#ingresos">Ingresos</a></li>
+                <li><a href="#citas">Citas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- PACIENTES -->
+        <section id="pacientes">
+            <h2>📝 Registrar Paciente</h2>
+            <form id="formPaciente">
+                <label>Nombre: <input type="text" name="nombre" required></label>
+                <label>Apellido: <input type="text" name="apellido" required></label>
+                <label>Dirección: <input type="text" name="direccion" required></label>
+                <label>Teléfono: <input type="tel" name="telefono" required></label>
+                <label>Código Postal: <input type="text" name="codigo_postal" required></label>
+                <label>Fecha Nacimiento: <input type="date" name="fecha_nacimiento" required></label>
+                <button type="submit">Guardar Paciente</button>
+            </form>
+            <div class="msg msg-success" id="msgPaciente">Paciente agregado</div>
+            <h3>Pacientes Registrados</h3>
+            <table id="tablaPacientes">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Teléfono</th>
+                    <th>Fecha Nac.</th>
+                </tr>
+            </table>
+        </section>
+
+        <!-- MÉDICOS -->
+        <section id="medicos">
+            <h2>👨‍⚕️ Registrar Médico</h2>
+            <form id="formMedico">
+                <label>Nombre: <input type="text" name="nombre" required></label>
+                <label>Apellido: <input type="text" name="apellido" required></label>
+                <label>Dirección: <input type="text" name="direccion" required></label>
+                <label>Teléfono: <input type="tel" name="telefono" required></label>
+                <label>Código Postal: <input type="text" name="codigo_postal" required></label>
+                <label>Especialidad: <input type="text" name="especialidad" required></label>
+                <button type="submit">Guardar Médico</button>
+            </form>
+            <div class="msg msg-success" id="msgMedico">Médico agregado</div>
+            <h3>Médicos Registrados</h3>
+            <table id="tablaMedicos">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Especialidad</th>
+                    <th>Teléfono</th>
+                </tr>
+            </table>
+        </section>
+
+        <!-- INGRESOS -->
+        <section id="ingresos">
+            <h2>🛏️ Registrar Ingreso</h2>
+            <form id="formIngreso">
+                <label>Código Único: <input type="text" name="codigo_ingreso" placeholder="ING-001" required></label>
+                <label>Paciente:
+                    <select name="id_paciente" id="selectPaciente" required></select>
+                </label>
+                <label>Médico:
+                    <select name="id_medico" id="selectMedico" required></select>
+                </label>
+                <label>Habitación: <input type="text" name="habitacion" required></label>
+                <label>Cama: <input type="text" name="cama" required></label>
+                <label>Fecha Ingreso: <input type="datetime-local" name="fecha_ingreso" required></label>
+                <label>Diagnóstico: <textarea name="diagnostico"></textarea></label>
+                <button type="submit">Registrar Ingreso</button>
+            </form>
+            <div class="msg msg-success" id="msgIngreso">Ingreso registrado</div>
+            <h3>Ingresos Registrados</h3>
+            <table id="tablaIngresos">
+                <tr>
+                    <th>Código</th>
+                    <th>Paciente</th>
+                    <th>Médico</th>
+                    <th>Habitación</th>
+                    <th>Fecha Ingreso</th>
+                    <th>Diagnóstico</th>
+                </tr>
+            </table>
+        </section>
+
+        <!-- CITAS -->
+        <section id="citas">
+            <h2>📅 Agendar Cita</h2>
+            <form id="formCita">
+                <label>Ingreso:
+                    <select name="id_ingreso" id="selectIngreso" required></select>
+                </label>
+                <label>Fecha Cita:
+                    <input type="datetime-local" name="fecha_cita" required>
+                </label>
+                <label>Motivo: <textarea name="motivo"></textarea></label>
+                <button type="submit">Agendar Cita</button>
+            </form>
+            <div class="msg msg-success" id="msgCita">Cita agendada</div>
+            <h3>Citas de Seguimiento</h3>
+            <table id="tablaCitas">
+                <tr>
+                    <th>Paciente</th>
+                    <th>Fecha Cita</th>
+                    <th>Motivo</th>
+                </tr>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Clínica San Pedro - Sistema Temporal (datos en memoria)</p>
+    </footer>
+
+    <script>
+        // === Datos en memoria (NO se guardan) ===
+        let pacientes = [];
+        let medicos = [];
+        let ingresos = [];
+        let citas = [];
+
+        let nextId = {
+            paciente: 1,
+            medico: 1,
+            ingreso: 1,
+            cita: 1
+        };
+
+        // Formatear fecha: '2025-04-05T10:30' → '05/04/2025 10:30'
+        function formatearFecha(fechaStr) {
+            if (!fechaStr) return '—';
+            const [date, time] = fechaStr.split('T');
+            const [year, month, day] = date.split('-');
+            return `${day}/${month}/${year} ${time || ''}`;
+        }
+
+        // Mostrar mensaje temporal
+        function mostrarMensaje(id, texto) {
+            const el = document.getElementById(id);
+            el.textContent = texto;
+            el.style.display = 'block';
+            setTimeout(() => el.style.display = 'none', 3000);
+        }
+
+        // Renderizar tablas
+        function renderizarPacientes() {
+            const tabla = document.getElementById('tablaPacientes');
+            if (pacientes.length === 0) {
+                tabla.innerHTML = `<tr><td colspan="5" class="no-data">No hay pacientes registrados</td></tr>`;
+                return;
+            }
+            let html = `<tr><th>ID</th><th>Nombre</th><th>Apellido</th><th>Teléfono</th><th>Fecha Nac.</th></tr>`;
+            pacientes.forEach(p => {
+                html += `
+                <tr>
+                    <td>${p.id}</td>
+                    <td>${p.nombre}</td>
+                    <td>${p.apellido}</td>
+                    <td>${p.telefono}</td>
+                    <td>${p.fecha_nacimiento.split('-').reverse().join('/')}</td>
+                </tr>`;
+            });
+            tabla.innerHTML = html;
+        }
+
+        function renderizarMedicos() {
+            const tabla = document.getElementById('tablaMedicos');
+            if (medicos.length === 0) {
+                tabla.innerHTML = `<tr><td colspan="5" class="no-data">No hay médicos registrados</td></tr>`;
+                return;
+            }
+            let html = `<tr><th>ID</th><th>Nombre</th><th>Apellido</th><th>Especialidad</th><th>Teléfono</th></tr>`;
+            medicos.forEach(m => {
+                html += `
+                <tr>
+                    <td>${m.id}</td>
+                    <td>${m.nombre}</td>
+                    <td>${m.apellido}</td>
+                    <td>${m.especialidad}</td>
+                    <td>${m.telefono}</td>
+                </tr>`;
+            });
+            tabla.innerHTML = html;
+        }
+
+        function renderizarIngresos() {
+            const tabla = document.getElementById('tablaIngresos');
+            if (ingresos.length === 0) {
+                tabla.innerHTML = `<tr><td colspan="6" class="no-data">No hay ingresos registrados</td></tr>`;
+                return;
+            }
+            let html = `<tr><th>Código</th><th>Paciente</th><th>Médico</th><th>Habitación</th><th>Fecha Ingreso</th><th>Diagnóstico</th></tr>`;
+            ingresos.forEach(i => {
+                const pac = pacientes.find(p => p.id == i.id_paciente);
+                const med = medicos.find(m => m.id == i.id_medico);
+                html += `
+                <tr>
+                    <td>${i.codigo_ingreso}</td>
+                    <td>${pac ? `${pac.nombre} ${pac.apellido}` : 'Desconocido'}</td>
+                    <td>${med ? `${med.nombre} ${med.apellido}` : 'Desconocido'}</td>
+                    <td>${i.habitacion}</td>
+                    <td>${formatearFecha(i.fecha_ingreso)}</td>
+                    <td>${i.diagnostico || '—'}</td>
+                </tr>`;
+            });
+            tabla.innerHTML = html;
+        }
+
+        function renderizarCitas() {
+            const tabla = document.getElementById('tablaCitas');
+            if (citas.length === 0) {
+                tabla.innerHTML = `<tr><td colspan="3" class="no-data">No hay citas agendadas</td></tr>`;
+                return;
+            }
+            let html = `<tr><th>Paciente</th><th>Fecha Cita</th><th>Motivo</th></tr>`;
+            citas.forEach(c => {
+                const ing = ingresos.find(i => i.id == c.id_ingreso);
+                const pac = ing ? pacientes.find(p => p.id == ing.id_paciente) : null;
+                html += `
+                <tr>
+                    <td>${pac ? `${pac.nombre} ${pac.apellido}` : 'No disponible'}</td>
+                    <td>${formatearFecha(c.fecha_cita)}</td>
+                    <td>${c.motivo || '—'}</td>
+                </tr>`;
+            });
+            tabla.innerHTML = html;
+        }
+
+        // Actualizar selects
+        function actualizarSelects() {
+            const selPac = document.getElementById('selectPaciente');
+            selPac.innerHTML = '<option value="">Selecciona un paciente</option>';
+            pacientes.forEach(p => {
+                selPac.innerHTML += `<option value="${p.id}">${p.nombre} ${p.apellido}</option>`;
+            });
+
+            const selMed = document.getElementById('selectMedico');
+            selMed.innerHTML = '<option value="">Selecciona un médico</option>';
+            medicos.forEach(m => {
+                selMed.innerHTML += `<option value="${m.id}">${m.nombre} ${m.apellido} (${m.especialidad})</option>`;
+            });
+
+            const selIng = document.getElementById('selectIngreso');
+            selIng.innerHTML = '<option value="">Selecciona un ingreso</option>';
+            ingresos.forEach(i => {
+                const pac = pacientes.find(p => p.id == i.id_paciente);
+                if (pac) {
+                    selIng.innerHTML += `<option value="${i.id}">${pac.nombre} ${pac.apellido} - ${i.codigo_ingreso}</option>`;
+                }
+            });
+        }
+
+        // Eventos de formularios
+        document.getElementById('formPaciente').addEventListener('submit', e => {
+            e.preventDefault();
+            const f = e.target;
+            const data = new FormData(f);
+
+            const paciente = {
+                id: nextId.paciente++,
+                nombre: data.get('nombre').trim(),
+                apellido: data.get('apellido').trim(),
+                direccion: data.get('direccion').trim(),
+                telefono: data.get('telefono').trim(),
+                codigo_postal: data.get('codigo_postal').trim(),
+                fecha_nacimiento: data.get('fecha_nacimiento')
+            };
+            pacientes.push(paciente);
+            f.reset();
+            renderizarPacientes();
+            actualizarSelects();
+            mostrarMensaje('msgPaciente', '✅ Paciente agregado');
+        });
+
+        document.getElementById('formMedico').addEventListener('submit', e => {
+            e.preventDefault();
+            const f = e.target;
+            const data = new FormData(f);
+
+            const medico = {
+                id: nextId.medico++,
+                nombre: data.get('nombre').trim(),
+                apellido: data.get('apellido').trim(),
+                direccion: data.get('direccion').trim(),
+                telefono: data.get('telefono').trim(),
+                codigo_postal: data.get('codigo_postal').trim(),
+                especialidad: data.get('especialidad').trim()
+            };
+            medicos.push(medico);
+            f.reset();
+            renderizarMedicos();
+            actualizarSelects();
+            mostrarMensaje('msgMedico', '✅ Médico agregado');
+        });
+
+        document.getElementById('formIngreso').addEventListener('submit', e => {
+            e.preventDefault();
+            const f = e.target;
+            const data = new FormData(f);
+
+            const ingreso = {
+                id: nextId.ingreso++,
+                codigo_ingreso: data.get('codigo_ingreso').trim(),
+                id_paciente: data.get('id_paciente'),
+                id_medico: data.get('id_medico'),
+                habitacion: data.get('habitacion').trim(),
+                cama: data.get('cama').trim(),
+                fecha_ingreso: data.get('fecha_ingreso'),
+                diagnostico: data.get('diagnostico').trim()
+            };
+            ingresos.push(ingreso);
+            f.reset();
+            renderizarIngresos();
+            actualizarSelects();
+            mostrarMensaje('msgIngreso', '✅ Ingreso registrado');
+        });
+
+        document.getElementById('formCita').addEventListener('submit', e => {
+            e.preventDefault();
+            const f = e.target;
+            const data = new FormData(f);
+
+            const cita = {
+                id: nextId.cita++,
+                id_ingreso: data.get('id_ingreso'),
+                fecha_cita: data.get('fecha_cita'),
+                motivo: data.get('motivo').trim()
+            };
+            citas.push(cita);
+            f.reset();
+            renderizarCitas();
+            mostrarMensaje('msgCita', '✅ Cita agendada');
+        });
+
+        // Inicializar
+        renderizarPacientes();
+        renderizarMedicos();
+        renderizarIngresos();
+        renderizarCitas();
+        actualizarSelects();
+    </script>
+</body>
+</html>
